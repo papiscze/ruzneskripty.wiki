@@ -10,12 +10,12 @@ Očekávaný výsledek: Měli byste vidět zprávu o úspěšném připojení (n
 
 Na serveru Emby spusťte v terminálu (důležité je spustit export LDAPTLS_REQCERT=never před každým ldapsearch, pokud nechcete spravovat certifikáty přes systém):
 `export LDAPTLS_REQCERT=never`
-`ldapsearch -x -H ldaps://192.168.17.2 -D "CN=Administrator,CN=Users,DC=doma,DC=local" -w "Rom4a_1997" -b "DC=doma,DC=local" "(&(objectClass=user)(sAMAccountName=LDAP_USERNAME))"`
+`ldapsearch -x -H ldaps://192.168.17.2 -D "CN=Administrator,CN=Users,DC=doma,DC=local" -w "password" -b "DC=doma,DC=local" "(&(objectClass=user)(sAMAccountName=LDAP_USERNAME))"`
 Očekávaný výsledek: Měl by se vrátit záznam pro uživatele LDAP_USERNAME s jeho atributy (např. dn, sAMAccountName atd.).
 ### Co tím ověříte:
 Správnost IP adresy a portu LDAP serveru.
 Funkčnost šifrovaného spojení ldaps:// (i když dočasně bez ověření certifikátu).
-Správnost Bind DN (CN=Administrator,CN=Users,DC=doma,DC=local) a Bind credentials (Rom4a_1997).
+Správnost Bind DN (CN=Administrator,CN=Users,DC=doma,DC=local) a Bind credentials (password).
 Funkčnost User search base (DC=doma,DC=local) a User search filter ((&(objectClass=user)(sAMAccountName=LDAP_USERNAME))) pro nalezení uživatele.
 
 ## 2. Řešení problémů s SSL/TLS certifikátem v Emby
