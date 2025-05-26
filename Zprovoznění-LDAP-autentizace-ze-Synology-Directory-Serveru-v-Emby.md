@@ -70,7 +70,7 @@ V terminálu spusťte:
 `sudo update-ca-certificates`
 - Očekávaný výsledek: Měli byste vidět zprávu 1 added, 0 removed. Tím se certifikát přidá do systémového seznamu důvěryhodných certifikátů a Emby mu bude důvěřovat.
 ## 3. Oprava DNS rozlišení jména pro Emby
-I po vyřešení certifikátů Emby hlásilo chyby Resource temporarily unavailable a System.Net.NameResolution, což naznačovalo problém s DNS překladem jména rs422nas.doma.local na IP adresu 192.168.17.2.
+I po vyřešení certifikátů Emby hlásilo chyby Resource temporarily unavailable a System.Net.NameResolution, což naznačovalo problém s DNS překladem jména nas.local na IP adresu 192.168.17.2.
 
 ### 3.1. Upravte soubor /etc/hosts na Ubuntu serveru:
 
