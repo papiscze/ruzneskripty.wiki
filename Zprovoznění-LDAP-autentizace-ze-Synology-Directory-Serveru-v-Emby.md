@@ -1,5 +1,7 @@
 Cílem bylo nastavit Emby tak, aby pro přihlašování používalo uživatele z vašeho Synology Directory Serveru (který funguje jako Active Directory).
 
+***
+
 # 1. Základní ověření LDAP serveru a sítě
 ## 1.1. Ověřte dostupnost LDAP serveru (port 636):
 
