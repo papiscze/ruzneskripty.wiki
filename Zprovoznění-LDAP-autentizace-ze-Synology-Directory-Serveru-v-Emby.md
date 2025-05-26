@@ -89,7 +89,7 @@ Aby Emby načetlo změny v /etc/hosts a nové DNS nastavení, je potřeba restar
 - Po provedení všech předchozích kroků (ověření LDAP serveru, import certifikátu, oprava DNS) je čas na správné nastavení v administraci Emby:
 
 * LDAP server address: nas.local
- Důvod: Musí se shodovat s Common Name (CN) v SSL/TLS certifikátu.
+- Důvod: Musí se shodovat s Common Name (CN) v SSL/TLS certifikátu.
 * LDAP server Port number: 636
 * Důvod: Port pro zabezpečené LDAPS spojení.
 * Povolit SSL: Zaškrtnuto
