@@ -52,18 +52,18 @@ Po provedení všech předchozích kroků (ověření LDAP serveru, import certi
 
 LDAP server address: nas.local
 Důvod: Musí se shodovat s Common Name (CN) v SSL/TLS certifikátu.
-LDAP server Port number: 636
-Důvod: Port pro zabezpečené LDAPS spojení.
-Povolit SSL: Zaškrtnuto
-Důvod: Povoluje šifrované spojení.
-SSL certificate thumbprint (SHA1): Ponechejte prázdné
-Důvod: Po importu certifikátu do systému Emby již nepotřebuje explicitní otisk.
-Bind DN: CN=Administrator,CN=Users,DC=doma,DC=local
-Důvod: Účet s oprávněním pro vyhledávání v LDAP adresáři.
-Bind credentials: password
-Důvod: Heslo pro Bind DN účet.
-User search base: CN=Users,DC=doma,DC=local
-Důvod: Oblast, ve které bude Emby hledat uživatele.
-User search filter: (&(objectClass=user)(sAMAccountName={0}))
+* LDAP server Port number: 636
+* Důvod: Port pro zabezpečené LDAPS spojení.
+* Povolit SSL: Zaškrtnuto
+* Důvod: Povoluje šifrované spojení.
+* SSL certificate thumbprint (SHA1): Ponechejte prázdné
+* Důvod: Po importu certifikátu do systému Emby již nepotřebuje explicitní otisk.
+* Bind DN: CN=Administrator,CN=Users,DC=doma,DC=local
+* Důvod: Účet s oprávněním pro vyhledávání v LDAP adresáři.
+* Bind credentials: password
+* Důvod: Heslo pro Bind DN účet.
+* User search base: CN=Users,DC=doma,DC=local
+* Důvod: Oblast, ve které bude Emby hledat uživatele.
+* User search filter: (&(objectClass=user)(sAMAccountName={0}))
 Důvod: Filtr pro nalezení uživatele podle jeho sAMAccountName (přihlašovací jméno v AD/Synology DS). {0} je zástupný symbol pro jméno zadané uživatelem v Emby.
 Po dokončení všech těchto kroků a uložení nastavení v Emby by měla být LDAP autentizace funkční a uživatelé z vašeho Synology Directory Serveru by se měli být schopni přihlásit do Emby.
