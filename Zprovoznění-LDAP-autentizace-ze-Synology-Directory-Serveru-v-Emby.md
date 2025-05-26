@@ -1,19 +1,17 @@
 Cílem bylo nastavit Emby tak, aby pro přihlašování používalo uživatele z vašeho Synology Directory Serveru (který funguje jako Active Directory).
 
-***
-
 # 1. Základní ověření LDAP serveru a sítě
 ## 1.1. Ověřte dostupnost LDAP serveru (port 636):
 
 Na serveru, kde běží Emby, otevřete terminál a zadejte:
 `nc -vz 192.168.17.2 636`
-Očekávaný výsledek: Měli byste vidět zprávu o úspěšném připojení (např. Connection to 192.168.17.2 636 port [tcp/*] succeeded!). To potvrdí, že firewall na NAS neblokuje port 636 a síťová cesta je průchozí.
+- Očekávaný výsledek: Měli byste vidět zprávu o úspěšném připojení (např. Connection to 192.168.17.2 636 port [tcp/*] succeeded!). To potvrdí, že firewall na NAS neblokuje port 636 a síťová cesta je průchozí.
 ## 1.2. Ověřte LDAP dotaz a autentizaci:
 
 Na serveru Emby spusťte v terminálu (důležité je spustit export LDAPTLS_REQCERT=never před každým ldapsearch, pokud nechcete spravovat certifikáty přes systém):
 `export LDAPTLS_REQCERT=never`
 `ldapsearch -x -H ldaps://192.168.17.2 -D "CN=Administrator,CN=Users,DC=doma,DC=local" -w "password" -b "DC=doma,DC=local" "(&(objectClass=user)(sAMAccountName=LDAP_USERNAME))"`
-Očekávaný výsledek: Měl by se vrátit záznam pro uživatele LDAP_USERNAME s jeho atributy (např. dn, sAMAccountName atd.).
+- Očekávaný výsledek: Měl by se vrátit záznam pro uživatele LDAP_USERNAME s jeho atributy (např. dn, sAMAccountName atd.).
 ### Co tím ověříte:
 Správnost IP adresy a portu LDAP serveru.
 Funkčnost šifrovaného spojení ldaps:// (i když dočasně bez ověření certifikátu).
@@ -32,7 +30,7 @@ Uložte ho na Ubuntu serveru do souboru s příponou .crt (např. synology_ldap.
 
 V terminálu spusťte:
 `sudo update-ca-certificates`
-Očekávaný výsledek: Měli byste vidět zprávu 1 added, 0 removed. Tím se certifikát přidá do systémového seznamu důvěryhodných certifikátů a Emby mu bude důvěřovat.
+- Očekávaný výsledek: Měli byste vidět zprávu 1 added, 0 removed. Tím se certifikát přidá do systémového seznamu důvěryhodných certifikátů a Emby mu bude důvěřovat.
 ## 3. Oprava DNS rozlišení jména pro Emby
 I po vyřešení certifikátů Emby hlásilo chyby Resource temporarily unavailable a System.Net.NameResolution, což naznačovalo problém s DNS překladem jména rs422nas.doma.local na IP adresu 192.168.17.2.
 
@@ -41,16 +39,16 @@ I po vyřešení certifikátů Emby hlásilo chyby Resource temporarily unavaila
 Soubor /etc/hosts má prioritu před DNS dotazy a zajistí, že se název hostitele přeloží lokálně a spolehlivě.
 Otevřete soubor s oprávněními root:
 `sudo nano /etc/hosts`
-Na konec souboru přidejte řádek (pokud tam již není, nebo ho upravte):
+- Na konec souboru přidejte řádek (pokud tam již není, nebo ho upravte):
 192.168.17.2 nas.local
-Uložte a zavřete soubor (Ctrl+O, Enter, Ctrl+X).
+- Uložte a zavřete soubor (Ctrl+O, Enter, Ctrl+X).
 ## 3.2. Restartujte službu Emby:
 
 Aby Emby načetlo změny v /etc/hosts a nové DNS nastavení, je potřeba restartovat jeho službu:
 `sudo systemctl restart emby-server`
 - Nebo podle toho, jakou službu Emby používá na vašem systému (např. sudo service emby-server restart)
 ## 4. Konečné nastavení Emby LDAP pluginu
-Po provedení všech předchozích kroků (ověření LDAP serveru, import certifikátu, oprava DNS) je čas na správné nastavení v administraci Emby:
+- Po provedení všech předchozích kroků (ověření LDAP serveru, import certifikátu, oprava DNS) je čas na správné nastavení v administraci Emby:
 
 LDAP server address: nas.local
 Důvod: Musí se shodovat s Common Name (CN) v SSL/TLS certifikátu.
